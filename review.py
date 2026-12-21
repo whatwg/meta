@@ -62,17 +62,25 @@ def href_to_shortname(href):
 
 def replace_once(contents, old, new, regex=False):
     pattern = old if regex else re.escape(old)
-    contents, count = re.subn(pattern, lambda match: new, contents)
+    replacement = new if callable(new) else lambda match: new
+    contents, count = re.subn(pattern, replacement, contents, flags=re.MULTILINE)
     if count != 1:
         raise ReviewDraftError(f"Expected exactly one occurrence of {old!r}, found {count}.")
     return contents
 
 def replace_rd_pointer(shortname, contents, path_month):
-    if shortname != "html":
+    if shortname != "html" and re.search("^Text Macro: LATESTRD ", contents, re.MULTILINE):
         new_contents = replace_once(
             contents,
             "Text Macro: LATESTRD [0-9]+-[0-9]+",
             f"Text Macro: LATESTRD {path_month}",
+            regex=True
+        )
+    elif shortname != "html":
+        new_contents = replace_once(
+            contents,
+            "^Shortname: .*$",
+            lambda match: f"{match.group(0)}\nText Macro: LATESTRD {path_month}",
             regex=True
         )
     else:
