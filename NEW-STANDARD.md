@@ -17,8 +17,6 @@ When adding a new WHATWG standard, here is a checklist that needs to be consider
       1. Add the @whatwg/editors-all-specs team to the repository with Role: Write.
       1. Disable "Wikis", "Discussions", and "Allow merge commits". Enable "Automatically delete head branches".
 1. Create an SVG logo in the right shade of green (i.e., WHATWG green) and add it to https://github.com/whatwg/whatwg.org/tree/main/resources.whatwg.org.
-1. SG/admin: create a Twitter account.
-   1. SG/admin: use https://github.com/whatwg/whattweetbot-keys to get the relevant keys.
 1. Add the standard to https://github.com/whatwg/sg/blob/main/db.json and ensure the relevant details are filled in. (In case a new Workstream is needed an issue will have to be filed with the SG first for review.)
 1. SG/admin: run https://github.com/whatwg/spec-factory.
 1. SG/admin: set up the participation check
